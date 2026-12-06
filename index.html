@@ -2,78 +2,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pi Humanity | Humanity Without Borders</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #243047;
-            text-align: center;
-        }
-        header {
-            background: #43218b;
-            color: white;
-            padding: 55px 20px;
-        }
-        header h1 {
-            font-size: 42px;
-            margin-bottom: 10px;
-        }
-        section {
-            max-width: 850px;
-            margin: 35px auto;
-            padding: 25px;
-            background: white;
-            border-radius: 12px;
-        }
-        h2 { color: #43218b; }
-        footer {
-            background: #242039;
-            color: white;
-            padding: 25px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pi Humanity | Humanity Without Borders</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #243047;
+    text-align: center;
+}
+header {
+    background: #43218b;
+    color: white;
+    padding: 45px 20px;
+}
+header h1 { font-size: 42px; }
+section {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+}
+h2 { color: #43218b; }
+button {
+    background: #43218b;
+    color: white;
+    border: 0;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+input, textarea, select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+footer {
+    background: #242039;
+    color: white;
+    padding: 25px;
+}
+</style>
 </head>
 <body>
 
 <header>
-    <h1>Pi Humanity</h1>
-    <p>Humanity Without Borders</p>
-    <p>Technology for Humanity. Humanity for Everyone.</p>
+<h1>Pi Humanity</h1>
+<p>Humanity Without Borders</p>
+<h3>Technology for Humanity. Humanity for Everyone.</h3>
 </header>
 
 <section>
-    <h2>Our Mission</h2>
-    <p>
-        Pi Humanity is a global humanitarian initiative
-        dedicated to helping people in need, regardless
-        of nationality, religion, race or location.
-    </p>
+<h2>Our Mission</h2>
+<p>Pi Humanity is a global humanitarian initiative dedicated to helping people in need, regardless of nationality, religion, race or location.</p>
 </section>
 
 <section>
-    <h2>How It Works</h2>
-    <p>
-        We connect people who need essential goods and
-        services directly with trusted suppliers and
-        service providers.
-    </p>
+<h2>How It Works</h2>
+<p>We connect people who need essential goods and services directly with trusted suppliers and service providers.</p>
 </section>
 
 <section>
-    <h2>Our Principles</h2>
-    <p>
-        Humanity, equality, transparency, dignity,
-        trust and global cooperation.
-    </p>
+<h2>Our Principles</h2>
+<p>Humanity, equality, transparency, dignity, trust and global cooperation.</p>
+</section>
+
+<section>
+<h2>Request Humanitarian Help</h2>
+<form>
+<input type="text" placeholder="Your Name" required>
+<input type="text" placeholder="Country" required>
+<select required>
+<option value="">Select Your Need</option>
+<option>Food</option>
+<option>Clothing</option>
+<option>Medicine</option>
+<option>Shelter</option>
+<option>Other Essential Services</option>
+</select>
+<textarea placeholder="Describe your request" rows="5" required></textarea>
+<button type="button" onclick="alert('This form is a demonstration. No request has been submitted yet.')">Submit Request</button>
+</form>
 </section>
 
 <footer>
-    <p>Pi Humanity © 2026</p>
-    <p>A better world begins with humanity.</p>
+<p>Pi Humanity © 2026</p>
+<p>A better world begins with humanity.</p>
 </footer>
 
 </body>
