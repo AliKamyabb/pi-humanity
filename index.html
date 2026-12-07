@@ -293,6 +293,83 @@
         padding: 20px;
       }
     }
+    /* Pi Humanity - Official Links Design */
+
+.official-links {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 35px;
+  background: linear-gradient(145deg, #211044, #35166b);
+  color: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+
+.official-links h2 {
+  color: #f5c542;
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.official-links h3 {
+  color: #f5c542;
+  margin-top: 28px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(245, 197, 66, 0.35);
+  padding-bottom: 8px;
+}
+
+.official-links p {
+  line-height: 1.8;
+  text-align: center;
+}
+
+.official-links ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.official-links li a {
+  display: block;
+  padding: 13px 16px;
+  color: #ffffff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.official-links li a:hover {
+  background: rgba(245, 197, 66, 0.2);
+  border-color: #f5c542;
+  transform: translateY(-2px);
+}
+
+.official-links p:last-child {
+  color: #f5c542;
+  font-weight: bold;
+  margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+  .official-links {
+    margin: 30px 12px;
+    padding: 22px 16px;
+  }
+
+  .official-links h2 {
+    font-size: 23px;
+  }
+
+  .official-links ul {
+    grid-template-columns: 1fr;
+  }
+}
   </style>
 </head>
 
