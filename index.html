@@ -1,29 +1,39 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Pi Humanity is an independent global humanitarian initiative supporting dignity, education, opportunity and cooperation without borders.">
-  <meta name="theme-color" content="#102b52">
+  <meta name="theme-color" content="#43218b">
   <title>Pi Humanity | Humanity Without Borders</title>
+
   <style>
     :root {
-      --navy: #102b52;
-      --blue: #2459a6;
-      --blue-light: #eaf2ff;
+      --purple: #43218b;
+      --purple-light: #6842b5;
+      --purple-deep: #24104f;
+      --purple-soft: #f1ebfc;
       --gold: #f2b84b;
-      --ink: #1d2b3d;
-      --muted: #637187;
-      --paper: #f6f8fc;
+      --gold-soft: #fff7e8;
+      --ink: #302442;
+      --muted: #706681;
+      --paper: #f8f6fc;
       --white: #ffffff;
-      --line: #e2e8f0;
-      --success-bg: #edf8f1;
-      --success: #236b43;
-      --shadow: 0 14px 40px rgba(16, 43, 82, .09);
+      --line: #e7def4;
+      --shadow: 0 14px 40px rgba(45, 20, 91, .09);
       --radius: 18px;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
@@ -31,23 +41,35 @@
       background: var(--paper);
       line-height: 1.65;
     }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+
+    a {
+      color: var(--purple);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
     .topbar {
-      background: var(--navy);
-      color: #eaf1ff;
+      background: var(--purple-deep);
+      color: var(--white);
       text-align: center;
-      padding: 8px 16px;
+      padding: 9px 16px;
       font-size: .88rem;
       letter-spacing: .04em;
+      border-bottom: 2px solid var(--gold);
     }
+
     header {
       color: var(--white);
       background:
-        radial-gradient(circle at 82% 20%, rgba(242,184,75,.18), transparent 24%),
-        linear-gradient(135deg, #102b52 0%, #1e4b86 58%, #2865a9 100%);
+        radial-gradient(circle at 82% 20%, rgba(242,184,75,.20), transparent 25%),
+        linear-gradient(135deg, #24104f 0%, #43218b 58%, #6842b5 100%);
       padding: 24px 20px 76px;
+      border-bottom: 5px solid var(--gold);
     }
+
     nav {
       max-width: 1160px;
       margin: 0 auto 58px;
@@ -57,128 +79,437 @@
       flex-wrap: wrap;
       gap: 10px 22px;
     }
-    nav a { color: #f4f7ff; font-size: .92rem; font-weight: 600; }
-    .hero { max-width: 920px; margin: 0 auto; text-align: center; }
+
+    nav a {
+      color: var(--white);
+      font-size: .92rem;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .hero {
+      max-width: 920px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-globe {
+      font-size: 3.5rem;
+      margin-bottom: 8px;
+    }
+
     .eyebrow {
       display: inline-block;
-      color: #ffe0a1;
-      border: 1px solid rgba(255,224,161,.45);
+      color: #ffe4ad;
+      border: 1px solid rgba(255,224,161,.55);
       border-radius: 999px;
       padding: 6px 14px;
       font-size: .82rem;
       letter-spacing: .08em;
       text-transform: uppercase;
     }
-    h1 { margin: 18px 0 4px; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.08; letter-spacing: -.04em; }
-    .tagline { margin: 0 0 20px; color: #ffdda0; font-size: clamp(1.1rem, 2.8vw, 1.55rem); font-weight: 700; }
-    .hero p { max-width: 760px; margin: 0 auto; color: #e6efff; font-size: 1.1rem; }
-    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+    h1 {
+      margin: 18px 0 4px;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+
+    .tagline {
+      margin: 0 0 20px;
+      color: var(--gold);
+      font-size: clamp(1.1rem, 2.8vw, 1.55rem);
+      font-weight: 700;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: #f0eaff;
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
     .btn {
-      display: inline-block; border-radius: 999px; padding: 12px 22px;
-      font-weight: 700; transition: transform .2s, background .2s;
+      display: inline-block;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-weight: 700;
+      transition: transform .2s, background .2s;
     }
-    .btn:hover { transform: translateY(-2px); text-decoration: none; }
-    .btn-primary { color: #18365f; background: var(--gold); }
-    .btn-secondary { color: white; border: 1px solid rgba(255,255,255,.65); }
-    main { max-width: 1120px; margin: -34px auto 0; padding: 0 20px 60px; position: relative; }
-    section { margin: 28px 0; }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      color: var(--purple-deep);
+      background: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-secondary {
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.7);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,.12);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: -34px auto 0;
+      padding: 0 20px 60px;
+      position: relative;
+    }
+
+    section {
+      margin: 28px 0;
+      scroll-margin-top: 25px;
+    }
+
     .section-card {
-      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: clamp(24px, 4vw, 42px); box-shadow: var(--shadow);
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(24px, 4vw, 42px);
+      box-shadow: var(--shadow);
     }
-    .section-heading { text-align: center; max-width: 760px; margin: 0 auto 28px; }
-    .section-heading h2 { margin: 0 0 8px; color: var(--navy); font-size: clamp(1.7rem, 4vw, 2.35rem); line-height: 1.2; }
-    .section-heading p { margin: 0; color: var(--muted); }
-    .accent { color: var(--blue); }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .section-heading {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .section-icon {
+      display: block;
+      font-size: 2.25rem;
+      margin-bottom: 8px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 8px;
+      color: var(--purple);
+      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      line-height: 1.2;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .accent {
+      color: var(--purple);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .feature {
-      border: 1px solid var(--line); border-radius: 15px; padding: 22px;
-      background: #fff; height: 100%;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 22px;
+      background: var(--white);
+      height: 100%;
+      border-top: 3px solid var(--gold);
     }
-    .feature h3 { color: var(--navy); margin: 0 0 8px; font-size: 1.12rem; }
-    .feature p { color: var(--muted); margin: 0; }
+
+    .feature h3 {
+      color: var(--purple);
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .feature p {
+      color: var(--muted);
+      margin: 0;
+    }
+
     .feature-icon {
-      display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px;
-      background: var(--blue-light); color: var(--blue); font-size: 1.3rem; margin-bottom: 12px;
+      display: inline-grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-size: 1.45rem;
+      margin-bottom: 12px;
     }
+
     .highlight {
-      background: linear-gradient(135deg, #edf4ff, #fff9ec);
-      border: 1px solid #dce7f8; border-radius: 16px; padding: 24px; text-align: center;
+      background: linear-gradient(135deg, var(--purple-soft), var(--gold-soft));
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
     }
-    .highlight strong { color: var(--navy); }
+
+    .highlight strong {
+      color: var(--purple);
+    }
+
     .principles {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
       margin-top: 18px;
     }
+
     .principles span {
-      background: var(--blue-light); color: var(--navy); border-radius: 999px;
-      padding: 8px 14px; font-weight: 700; font-size: .9rem;
+      background: var(--purple-soft);
+      color: var(--purple);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: .9rem;
     }
-    .form-section { border-top: 5px solid var(--blue); }
-    .provider-section { border-top-color: #648bd0; }
-    .provider-intro { max-width: 700px; margin: 0 auto 22px; text-align: center; color: var(--muted); }
-    form { max-width: 760px; margin: 0 auto; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .field { margin-bottom: 16px; }
-    label { display: block; margin-bottom: 6px; color: var(--navy); font-weight: 700; font-size: .94rem; }
+
+    .form-section {
+      border-top: 5px solid var(--purple);
+    }
+
+    .provider-section {
+      border-top-color: var(--gold);
+    }
+
+    .provider-intro {
+      max-width: 700px;
+      margin: 0 auto 22px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    form {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--purple);
+      font-weight: 700;
+      font-size: .94rem;
+    }
+
     input, select, textarea {
-      display: block; width: 100%; border: 1px solid #cfd8e5; border-radius: 10px;
-      background: #fff; color: var(--ink); font: inherit; padding: 12px 13px;
+      display: block;
+      width: 100%;
+      border: 1px solid #d4c8e8;
+      border-radius: 10px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      padding: 12px 13px;
     }
+
     input:focus, select:focus, textarea:focus {
-      outline: 3px solid rgba(36,89,166,.15); border-color: var(--blue);
+      outline: 3px solid rgba(104,66,181,.16);
+      border-color: var(--purple);
     }
-    textarea { min-height: 130px; resize: vertical; }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
     .form-note {
-      background: #f1f5fb; border-left: 4px solid var(--blue); padding: 13px 15px;
-      border-radius: 8px; color: #4c5d73; font-size: .9rem; margin: 18px 0;
+      background: var(--purple-soft);
+      border-left: 4px solid var(--purple);
+      padding: 13px 15px;
+      border-radius: 8px;
+      color: #514465;
+      font-size: .9rem;
+      margin: 18px 0;
     }
+
     .warning-note {
-      background: #fff8e9; border-left-color: #d49a2e; color: #695126;
+      background: var(--gold-soft);
+      border-left-color: var(--gold);
+      color: #695126;
     }
+
     .submit-btn {
-      border: 0; border-radius: 999px; background: var(--blue); color: white;
-      padding: 13px 24px; font: inherit; font-weight: 700; cursor: pointer;
+      border: 0;
+      border-radius: 999px;
+      background: var(--purple);
+      color: var(--white);
+      padding: 13px 24px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, color .2s;
     }
-    .submit-btn:hover { background: var(--navy); }
-    .link-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 22px; }
-    .link-list a { font-weight: 700; }
-    .small-print { color: var(--muted); font-size: .88rem; }
+
+    .submit-btn:hover {
+      background: var(--purple-deep);
+      color: var(--gold);
+    }
+
+    .link-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 22px;
+    }
+
+    .link-list a {
+      font-weight: 700;
+      color: var(--purple);
+    }
+
+    .small-print {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .donation-card {
+      background: linear-gradient(135deg, var(--purple-deep), var(--purple));
+      color: var(--white);
+      border: 1px solid var(--purple);
+    }
+
+    .donation-card .section-heading h2,
+    .donation-card .section-heading p {
+      color: var(--white);
+    }
+
+    .donation-card .highlight {
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.22);
+      border-left: 4px solid var(--gold);
+      color: var(--white);
+    }
+
+    .donation-card .highlight strong {
+      color: var(--gold);
+    }
+
+    .donation-card .small-print {
+      color: #e6dcf6;
+    }
+
+    .gold-text {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
     footer {
-      background: var(--navy); color: #e7efff; text-align: center; padding: 34px 20px;
+      background: var(--purple-deep);
+      color: #eee8fa;
+      text-align: center;
+      padding: 34px 20px;
+      border-top: 4px solid var(--gold);
     }
-    footer h2 { margin: 0 0 6px; color: white; }
-    footer p { margin: 5px auto; max-width: 760px; }
-    footer a { color: #ffdda0; }
+
+    footer h2 {
+      margin: 0 0 6px;
+      color: var(--white);
+    }
+
+    footer p {
+      margin: 5px auto;
+      max-width: 760px;
+    }
+
+    footer a {
+      color: var(--gold);
+    }
+
     @media (max-width: 760px) {
-      nav { margin-bottom: 42px; gap: 10px 15px; }
-      .grid, .grid.two, .form-grid { grid-template-columns: 1fr; }
-      header { padding-bottom: 66px; }
-      main { padding-left: 14px; padding-right: 14px; }
-      .section-card { padding: 23px 18px; }
+      nav {
+        margin-bottom: 42px;
+        gap: 10px 15px;
+      }
+
+      .grid,
+      .grid.two,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding-bottom: 66px;
+      }
+
+      main {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .section-card {
+        padding: 23px 18px;
+      }
     }
   </style>
 </head>
+
 <body>
-  <div class="topbar">Humanity Without Borders • Support • Education • Opportunity</div>
+
+  <div class="topbar">
+    🌍 Humanity Without Borders • Support • Education • Opportunity
+  </div>
 
   <header>
     <nav aria-label="Main navigation">
-      <a href="#mission">Our Mission</a>
-      <a href="#support">Humanitarian Support</a>
-      <a href="#education">Education</a>
-      <a href="#opportunities">Opportunities</a>
-      <a href="#community">Community</a>
-      <a href="#providers">Become a Provider</a>
-      <a href="#request">Request Help</a>
-      <a href="#donate">Donate Pi</a>
+      <a href="#mission">🌍 Our Mission</a>
+      <a href="#support">🤲 Humanitarian Support</a>
+      <a href="#education">📚 Education</a>
+      <a href="#opportunities">🛠️ Opportunities</a>
+      <a href="#community">🤝 Community</a>
+      <a href="#providers">🏪 Become a Provider</a>
+      <a href="#request">🆘 Request Help</a>
+      <a href="#donate">💜 Donate Pi</a>
     </nav>
+
     <div class="hero">
+      <div class="hero-globe">🌍</div>
       <span class="eyebrow">Humanity • Dignity • Cooperation</span>
       <h1>Pi Humanity</h1>
       <div class="tagline">Humanity Without Borders</div>
-      <p>Helping people survive. Empowering people to thrive. A global initiative built on compassion, dignity and cooperation.</p>
+      <p>
+        Helping people survive. Empowering people to thrive.
+        A global initiative built on compassion, dignity and cooperation.
+      </p>
+
       <div class="hero-actions">
         <a class="btn btn-primary" href="#request">Request Help</a>
         <a class="btn btn-secondary" href="#education">Explore Education</a>
@@ -187,115 +518,202 @@
   </header>
 
   <main>
+
     <section id="mission" class="section-card">
       <div class="section-heading">
+        <span class="section-icon">🌍</span>
         <h2>Our Mission</h2>
-        <p>Pi Humanity is an independent global humanitarian initiative dedicated to helping people in need, regardless of nationality, religion, race, gender or location.</p>
+        <p>
+          Pi Humanity is an independent global humanitarian initiative
+          dedicated to helping people in need, regardless of nationality,
+          religion, race, gender or location.
+        </p>
       </div>
+
       <div class="highlight">
         <strong>Every Human Life Matters.</strong>
-        <p>Our first responsibility is to recognize human dignity and help connect people facing hardship with compassionate support, useful knowledge and meaningful opportunities.</p>
+        <p>
+          Our first responsibility is to recognize human dignity and help
+          connect people facing hardship with compassionate support,
+          useful knowledge and meaningful opportunities.
+        </p>
       </div>
     </section>
 
     <section id="support" class="section-card">
       <div class="section-heading">
+        <span class="section-icon">🤲</span>
         <h2>Humanitarian Support</h2>
-        <p>Connecting people in need with essential support and trusted community providers.</p>
+        <p>
+          Connecting people in need with essential support and trusted
+          community providers.
+        </p>
       </div>
+
       <div class="grid">
         <article class="feature">
-          <div class="feature-icon">♡</div>
+          <div class="feature-icon">🍞</div>
           <h3>Urgent Needs</h3>
-          <p>Support pathways for essential needs such as food, clean water, medicine, clothing and safe shelter.</p>
+          <p>
+            Support pathways for essential needs such as food, clean water,
+            medicine, clothing and safe shelter.
+          </p>
         </article>
+
         <article class="feature">
           <div class="feature-icon">🤝</div>
           <h3>Community Assistance</h3>
-          <p>Encouraging individuals, local groups and organizations to cooperate and respond to genuine needs.</p>
+          <p>
+            Encouraging individuals, local groups and organizations
+            to cooperate and respond to genuine needs.
+          </p>
         </article>
+
         <article class="feature">
-          <div class="feature-icon">◎</div>
+          <div class="feature-icon">💜</div>
           <h3>Dignity and Respect</h3>
-          <p>Every request should be treated with compassion, privacy and respect, without discrimination.</p>
+          <p>
+            Every request should be treated with compassion, privacy
+            and respect, without discrimination.
+          </p>
         </article>
       </div>
     </section>
 
     <section id="education" class="section-card">
       <div class="section-heading">
+        <span class="section-icon">📚</span>
         <h2>Education and Guidance</h2>
-        <p>Knowledge can open doors, strengthen communities and help people build a more secure future.</p>
+        <p>
+          Knowledge can open doors, strengthen communities and help people
+          build a more secure future.
+        </p>
       </div>
+
       <div class="grid two">
         <article class="feature">
+          <div class="feature-icon">🌐</div>
           <h3>Learning Resources</h3>
-          <p>Our long-term vision includes helping people discover accessible learning materials, practical guidance and educational opportunities.</p>
+          <p>
+            Our long-term vision includes helping people discover accessible
+            learning materials, practical guidance and educational opportunities.
+          </p>
         </article>
+
         <article class="feature">
+          <div class="feature-icon">🎓</div>
           <h3>Skills for Life</h3>
-          <p>We aim to encourage useful skills, digital literacy, language learning and knowledge sharing across communities.</p>
+          <p>
+            We aim to encourage useful skills, digital literacy,
+            language learning and knowledge sharing across communities.
+          </p>
         </article>
       </div>
     </section>
 
     <section id="opportunities" class="section-card">
       <div class="section-heading">
+        <span class="section-icon">🛠️</span>
         <h2>Skills and Opportunities</h2>
-        <p>Helping people share what they can do and find ways to contribute, learn and grow.</p>
+        <p>
+          Helping people share what they can do and find ways to contribute,
+          learn and grow.
+        </p>
       </div>
+
       <div class="grid">
         <article class="feature">
+          <div class="feature-icon">🧰</div>
           <h3>Share Your Skills</h3>
-          <p>People may eventually be able to present their skills, experience and services to the wider community.</p>
+          <p>
+            People may eventually be able to present their skills,
+            experience and services to the wider community.
+          </p>
         </article>
+
         <article class="feature">
+          <div class="feature-icon">🚀</div>
           <h3>Discover Opportunities</h3>
-          <p>Our vision includes connecting people with training, volunteering and livelihood opportunities.</p>
+          <p>
+            Our vision includes connecting people with training,
+            volunteering and livelihood opportunities.
+          </p>
         </article>
+
         <article class="feature">
+          <div class="feature-icon">🌱</div>
           <h3>Mutual Support</h3>
-          <p>We believe everyone has something valuable to offer, and cooperation can create shared strength.</p>
+          <p>
+            We believe everyone has something valuable to offer,
+            and cooperation can create shared strength.
+          </p>
         </article>
       </div>
     </section>
 
     <section id="community" class="section-card">
       <div class="section-heading">
+        <span class="section-icon">🤝</span>
         <h2>Global Community</h2>
-        <p>A borderless community built around empathy, fairness and practical cooperation.</p>
+        <p>
+          A borderless community built around empathy, fairness
+          and practical cooperation.
+        </p>
       </div>
+
       <div class="highlight">
-        People from every country and background should have the opportunity to help and be helped. Pi Humanity welcomes cooperation that respects human dignity and protects personal privacy.
+        People from every country and background should have the opportunity
+        to help and be helped. Pi Humanity welcomes cooperation that respects
+        human dignity and protects personal privacy.
       </div>
     </section>
 
     <section id="providers" class="section-card form-section provider-section">
       <div class="section-heading">
+        <span class="section-icon">🏪</span>
         <h2>Become a Provider</h2>
-        <p>Offer essential products, services, knowledge or practical support to people and communities in need.</p>
+        <p>
+          Offer essential products, services, knowledge or practical support
+          to people and communities in need.
+        </p>
       </div>
-      <p class="provider-intro">If you are an individual, organization, business or community group interested in contributing, you can introduce your offer below.</p>
+
+      <p class="provider-intro">
+        If you are an individual, organization, business or community group
+        interested in contributing, you can introduce your offer below.
+      </p>
+
       <form action="https://formspree.io/f/mvkrgpwo" method="POST">
-        <input type="hidden" name="_subject" value="New Pi Humanity Supplier / Provider Registration">
+        <input type="hidden" name="_subject"
+          value="New Pi Humanity Supplier / Provider Registration">
+
         <div class="form-grid">
           <div class="field">
             <label for="provider-name">Full Name or Organization Name</label>
-            <input id="provider-name" name="provider_name" type="text" autocomplete="name" required>
+            <input id="provider-name" name="provider_name"
+              type="text" autocomplete="name" required>
           </div>
+
           <div class="field">
             <label for="provider-email">Email Address</label>
-            <input id="provider-email" name="provider_email" type="email" autocomplete="email" required>
+            <input id="provider-email" name="provider_email"
+              type="email" autocomplete="email" required>
           </div>
+
           <div class="field">
             <label for="provider-country">Country</label>
-            <input id="provider-country" name="provider_country" type="text" autocomplete="country-name" required>
+            <input id="provider-country" name="provider_country"
+              type="text" autocomplete="country-name" required>
           </div>
+
           <div class="field">
-            <label for="provider-organization">Organization or Business (Optional)</label>
+            <label for="provider-organization">
+              Organization or Business (Optional)
+            </label>
             <input id="provider-organization" name="organization" type="text">
           </div>
         </div>
+
         <div class="field">
           <label for="provider-category">What can you provide?</label>
           <select id="provider-category" name="provider_category" required>
@@ -310,37 +728,62 @@
             <option>Other Essential Support</option>
           </select>
         </div>
+
         <div class="field">
-          <label for="provider-description">Describe the products, services or support you can offer</label>
-          <textarea id="provider-description" name="provider_description" required></textarea>
+          <label for="provider-description">
+            Describe the products, services or support you can offer
+          </label>
+          <textarea id="provider-description"
+            name="provider_description" required></textarea>
         </div>
+
         <div class="form-note warning-note">
-          Submitting this form expresses interest only. It does not automatically approve, verify or certify a provider. Please do not submit passwords, wallet passphrases, financial details or sensitive personal information.
+          Submitting this form expresses interest only. It does not
+          automatically approve, verify or certify a provider. Please do not
+          submit passwords, wallet passphrases, financial details or sensitive
+          personal information.
         </div>
-        <button class="submit-btn" type="submit">Submit Provider Information</button>
+
+        <button class="submit-btn" type="submit">
+          Submit Provider Information
+        </button>
       </form>
     </section>
 
     <section id="request" class="section-card form-section">
       <div class="section-heading">
+        <span class="section-icon">🆘</span>
         <h2>Request Help</h2>
-        <p>If you or someone you know needs support, use this form to describe the situation. Please share only the information needed to understand the request.</p>
+        <p>
+          If you or someone you know needs support, use this form to describe
+          the situation. Please share only the information needed to understand
+          the request.
+        </p>
       </div>
+
       <form action="https://formspree.io/f/mvkrgpwo" method="POST">
-        <input type="hidden" name="_subject" value="New Pi Humanity Humanitarian Support Request">
+        <input type="hidden" name="_subject"
+          value="New Pi Humanity Humanitarian Support Request">
+
         <div class="form-grid">
           <div class="field">
             <label for="request-name">Your Name</label>
-            <input id="request-name" name="name" type="text" autocomplete="name" required>
+            <input id="request-name" name="name"
+              type="text" autocomplete="name" required>
           </div>
+
           <div class="field">
             <label for="request-email">Email Address</label>
-            <input id="request-email" name="email" type="email" autocomplete="email" required>
+            <input id="request-email" name="email"
+              type="email" autocomplete="email" required>
           </div>
+
           <div class="field">
             <label for="request-country">Country</label>
-            <input id="request-country" name="country" type="text" autocomplete="country-name" required>
+            <input id="request-country" name="country"
+              type="text" autocomplete="country-name" required>
           </div>
+
           <div class="field">
             <label for="request-category">Type of Support Needed</label>
             <select id="request-category" name="support_category" required>
@@ -355,82 +798,170 @@
             </select>
           </div>
         </div>
+
         <div class="field">
-          <label for="request-details">Please describe your situation and what support is needed</label>
-          <textarea id="request-details" name="request_details" required></textarea>
+          <label for="request-details">
+            Please describe your situation and what support is needed
+          </label>
+          <textarea id="request-details"
+            name="request_details" required></textarea>
         </div>
+
         <div class="form-note">
-          Sending a request does not guarantee that assistance will be available. Please do not include passwords, wallet passphrases, bank details, identity document numbers or other highly sensitive information.
+          Sending a request does not guarantee that assistance will be
+          available. Please do not include passwords, wallet passphrases,
+          bank details, identity document numbers or other highly sensitive
+          information.
         </div>
-        <button class="submit-btn" type="submit">Submit Help Request</button>
+
+        <button class="submit-btn" type="submit">
+          Submit Help Request
+        </button>
       </form>
     </section>
 
-    <section class="section-card">
+    <section class="section-card" id="principles">
       <div class="section-heading">
+        <span class="section-icon">💜</span>
         <h2>Our Principles</h2>
-        <p>Our work is guided by respect for every person and a commitment to responsible cooperation.</p>
+        <p>
+          Our work is guided by respect for every person and a commitment
+          to responsible cooperation.
+        </p>
       </div>
+
       <div class="principles">
-        <span>Humanity</span><span>Equality</span><span>Dignity</span><span>Transparency</span>
-        <span>Trust</span><span>Privacy</span><span>Cooperation</span>
+        <span>Humanity</span>
+        <span>Equality</span>
+        <span>Dignity</span>
+        <span>Transparency</span>
+        <span>Trust</span>
+        <span>Privacy</span>
+        <span>Cooperation</span>
       </div>
-      <p class="small-print" style="text-align:center;margin:22px 0 0;">No discrimination based on nationality, religion, race, gender or location.</p>
+
+      <p class="small-print" style="text-align:center;margin:22px 0 0;">
+        No discrimination based on nationality, religion, race,
+        gender or location.
+      </p>
     </section>
 
-    <section class="section-card">
+    <section class="section-card" id="accounts">
       <div class="section-heading">
+        <span class="section-icon">👤</span>
         <h2>User Accounts</h2>
-        <p>Personal accounts, secure sign-in, learning progress and humanitarian request tracking are planned for a future connected version of Pi Humanity.</p>
+        <p>
+          Personal accounts, secure sign-in, learning progress and humanitarian
+          request tracking are planned for a future connected version of
+          Pi Humanity.
+        </p>
       </div>
+
       <div class="highlight">
-        These features are not active yet. Please do not send login credentials or private wallet information through the forms on this page.
+        These features are not active yet. Please do not send login credentials
+        or private wallet information through the forms on this page.
       </div>
     </section>
 
-    <section id="donate" class="section-card">
+    <section id="donate" class="section-card donation-card">
       <div class="section-heading">
+        <span class="section-icon">💜</span>
         <h2>Donate Pi – Change a Human Life</h2>
-        <p>Global Humanitarian Giving</p>
+        <p class="gold-text">GLOBAL HUMANITARIAN GIVING</p>
       </div>
+
       <div class="highlight">
         <p><strong>Your generosity can help change lives.</strong></p>
-        <p>Pi Humanity aims to create a transparent way for compassionate people, supporters and philanthropists to contribute to humanitarian needs.</p>
-        <p><strong>Pi donations are not enabled at this time.</strong> Donations will be considered only after an official donation wallet, a secure transaction process and appropriate transparency measures have been established and verified.</p>
+
+        <p>
+          Pi Humanity aims to create a transparent way for compassionate
+          people, supporters and philanthropists to contribute to
+          humanitarian needs.
+        </p>
+
+        <p>
+          <strong>Pi donations are not enabled at this time.</strong>
+          Donations will be considered only after an official donation wallet,
+          a secure transaction process and appropriate transparency measures
+          have been established and verified.
+        </p>
       </div>
-      <p class="small-print" style="text-align:center;margin:18px 0 0;">Never send Pi or any other cryptocurrency to an address claiming to represent Pi Humanity unless the donation process has been officially published and independently verified.</p>
+
+      <p class="small-print" style="text-align:center;margin:18px 0 0;">
+        Never send Pi or any other cryptocurrency to an address claiming
+        to represent Pi Humanity unless the donation process has been
+        officially published and independently verified.
+      </p>
     </section>
 
-    <section class="section-card">
+    <section class="section-card" id="partners">
       <div class="section-heading">
+        <span class="section-icon">🌟</span>
         <h2>Major Donors and Philanthropic Partners</h2>
-        <p>We welcome future cooperation with responsible donors, foundations, humanitarian organizations and community partners who share our principles.</p>
+        <p>
+          We welcome future cooperation with responsible donors, foundations,
+          humanitarian organizations and community partners who share
+          our principles.
+        </p>
       </div>
+
       <div class="highlight">
-        Partnership opportunities and donor recognition procedures will be developed with a focus on transparency, accountability and respect for beneficiaries.
+        Partnership opportunities and donor recognition procedures
+        will be developed with a focus on transparency, accountability
+        and respect for beneficiaries.
       </div>
     </section>
 
-    <section class="section-card">
+    <section class="section-card" id="pi-links">
       <div class="section-heading">
+        <span class="section-icon">🔗</span>
         <h2>Official Pi Network Links</h2>
-        <p>Explore official Pi Network resources and channels.</p>
+        <p>
+          Explore official Pi Network resources and channels.
+        </p>
       </div>
+
       <div class="link-list">
-        <a href="https://minepi.com/" target="_blank" rel="noopener noreferrer">Pi Network – Official Website</a>
-        <a href="https://minepi.com/safety/" target="_blank" rel="noopener noreferrer">Pi Safety Center</a>
-        <a href="https://socialchain.app/" target="_blank" rel="noopener noreferrer">Pi Browser / Ecosystem</a>
+        <a href="https://minepi.com/" target="_blank"
+          rel="noopener noreferrer">
+          🟣 Pi Network – Official Website
+        </a>
+
+        <a href="https://minepi.com/safety/" target="_blank"
+          rel="noopener noreferrer">
+          🛡️ Pi Safety Center
+        </a>
+
+        <a href="https://socialchain.app/" target="_blank"
+          rel="noopener noreferrer">
+          🌐 Pi Browser / Ecosystem
+        </a>
       </div>
-      <p class="small-print" style="text-align:center;margin-top:22px;">Pi Humanity is an independent humanitarian initiative. It is not an official Pi Network product and is not affiliated with or endorsed by the Pi Core Team.</p>
+
+      <p class="small-print" style="text-align:center;margin-top:22px;">
+        Pi Humanity is an independent humanitarian initiative.
+        It is not an official Pi Network product and is not affiliated
+        with or endorsed by the Pi Core Team.
+      </p>
     </section>
+
   </main>
 
   <footer>
-    <h2>Pi Humanity</h2>
-    <p>Humanity Without Borders</p>
+    <h2>🌍 Pi Humanity</h2>
+    <p class="gold-text">Humanity Without Borders</p>
     <p>Helping People Survive. Empowering People to Thrive.</p>
-    <p class="small-print" style="color:#c8d7ee;margin-top:16px;">Built on compassion, dignity and cooperation.</p>
-    <p style="font-size:.85rem;margin-top:18px;">© 2026 Pi Humanity. An independent humanitarian initiative.</p>
+    <p class="small-print" style="color:#e4dafa;margin-top:16px;">
+      Built on compassion, dignity and cooperation.
+    </p>
+    <p class="small-print" style="color:#e4dafa;">
+      An independent humanitarian initiative.
+      Not an official Pi Network product.
+    </p>
+    <p style="font-size:.85rem;margin-top:18px;">
+      © 2026 Pi Humanity. All rights reserved.
+    </p>
   </footer>
+
 </body>
 </html>
