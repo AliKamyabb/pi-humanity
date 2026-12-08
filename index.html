@@ -980,197 +980,408 @@
     </section>
 
     
-<!-- PI HUMANITY - THREE MAIN HELP SECTIONS -->
 
-<section id="humanity-help-center" class="section-card">
+<!-- HUMANITARIAN HELP CENTER -->
+<section id="help-center" class="help-center">
 
 <style>
-#humanity-help-center {
-  background: #24104d;
-  color: white;
-  padding: 30px 20px;
-  border-radius: 20px;
-  text-align: center;
+#help-center {
+  direction: ltr;
+  background: linear-gradient(145deg, #241044, #421b70);
+  color: #fff;
+  padding: 45px 20px;
+  border-radius: 18px;
+  margin: 30px auto;
+  font-family: Arial, sans-serif;
 }
 
-#humanity-help-center .humanity-title {
+#help-center * { box-sizing: border-box; }
+
+#help-center .help-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+#help-center .help-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#help-center .help-heading h2 {
+  color: #fff;
   font-size: 30px;
-  color: white;
   margin-bottom: 12px;
 }
 
-#humanity-help-center .humanity-subtitle {
-  color: #e9ddff;
-  line-height: 1.9;
+#help-center .help-heading p {
+  color: #eee2ff;
+  line-height: 1.8;
   max-width: 750px;
-  margin: 0 auto 30px;
+  margin: auto;
 }
 
-#humanity-help-center .humanity-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-#humanity-help-center .humanity-card {
-  background: #351b66;
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 17px;
-  overflow: hidden;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-}
-
-#humanity-help-center .humanity-card img {
+#help-center .help-photo {
   width: 100%;
-  height: 210px;
+  max-height: 390px;
   object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  margin: 25px auto;
+  border: 2px solid #d6b45b;
 }
 
-#humanity-help-center .humanity-card-content {
-  padding: 20px;
-  flex: 1;
+#help-center .help-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 28px 0;
 }
 
-#humanity-help-center .humanity-card h3 {
-  color: #f3cc75;
-  font-size: 21px;
+#help-center .help-tab {
+  background: #fff;
+  color: #43206c;
+  border: 2px solid #d6b45b;
+  border-radius: 12px;
+  padding: 17px 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: .2s;
 }
 
-#humanity-help-center .humanity-card p {
-  color: #f0eafa;
+#help-center .help-tab.active,
+#help-center .help-tab:hover {
+  background: #d6b45b;
+  color: #281044;
+}
+
+#help-center .help-panel {
+  display: none;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 15px;
+  padding: 25px;
+  margin-top: 15px;
+}
+
+#help-center .help-panel.active { display: block; }
+
+#help-center h3 {
+  color: #f2d47d;
+  margin-top: 0;
+  font-size: 23px;
+}
+
+#help-center .help-description {
+  color: #f0e9fa;
   line-height: 1.8;
 }
 
-#humanity-help-center .humanity-button {
-  display: inline-block;
-  background: #f3cc75;
-  color: #24104d;
-  padding: 12px 20px;
-  border-radius: 9px;
-  text-decoration: none;
+#help-center .help-form {
+  display: grid;
+  gap: 13px;
+  margin-top: 20px;
+}
+
+#help-center .help-form label {
+  color: #fff;
   font-weight: bold;
-  margin-top: 12px;
 }
 
-#humanity-help-center .humanity-button:hover {
-  background: white;
+#help-center .help-form input,
+#help-center .help-form select,
+#help-center .help-form textarea {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #d6b45b;
+  background: #fff;
+  color: #241044;
+  font-size: 15px;
 }
 
-#humanity-help-center .humanity-footer {
-  margin-top: 30px;
-  padding: 20px;
-  border: 1px solid #f3cc75;
+#help-center .help-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+#help-center .help-submit {
+  background: #d6b45b;
+  color: #281044;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#help-center .help-submit:hover {
+  background: #f1d78b;
+}
+
+#help-center .privacy-note {
+  background: rgba(214,180,91,.13);
+  border-left: 4px solid #d6b45b;
+  padding: 14px;
+  border-radius: 7px;
+  color: #fff0c7;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+
+#help-center .needs-empty {
+  text-align: center;
+  padding: 30px 15px;
+  border: 1px dashed #d6b45b;
   border-radius: 12px;
-  line-height: 1.9;
+  color: #eee2ff;
+  line-height: 1.8;
 }
 
-@media(max-width:800px) {
-  #humanity-help-center .humanity-grid {
+#help-center .help-status {
+  display: none;
+  background: #fff;
+  color: #43206c;
+  padding: 13px;
+  border-radius: 8px;
+  margin-top: 15px;
+  line-height: 1.7;
+}
+
+@media(max-width:650px) {
+  #help-center .help-tabs {
     grid-template-columns: 1fr;
+  }
+
+  #help-center .help-heading h2 {
+    font-size: 24px;
+  }
+
+  #help-center .help-panel {
+    padding: 17px;
   }
 }
 </style>
 
-<div>
-  <h2 class="humanity-title">
-    💜 Humanity Help Center
-  </h2>
+<div class="help-container">
 
-  <p class="humanity-subtitle">
-    Humanity Without Borders.
-    Together, we can turn compassion into action
-    and make a real difference in people's lives.
-  </p>
+  <div class="help-heading">
+    <h2>Humanitarian Help Center</h2>
+    <p>
+      A place where people can ask for help, offer support,
+      and help meet the essential needs of others.
+      Every person deserves dignity, respect and compassion.
+    </p>
+  </div>
+
+  <!-- COMMUNITY PHOTO -->
+  <img
+    class="help-photo"
+    src="pi-humanity-community-needs.jpg"
+    alt="Rural children reading books together"
+  >
+
+  <!-- THREE MAIN SERVICES -->
+  <div class="help-tabs">
+
+    <button class="help-tab active" type="button"
+      data-panel="request-help">
+      💜 Request Help
+    </button>
+
+    <button class="help-tab" type="button"
+      data-panel="give-help">
+      🤝 Give Help
+    </button>
+
+    <button class="help-tab" type="button"
+      data-panel="needs-list">
+      📋 People's Needs
+    </button>
+
+  </div>
+
+  <!-- 1. REQUEST HELP -->
+  <div class="help-panel active" id="request-help">
+
+    <h3>Request Help</h3>
+
+    <p class="help-description">
+      If you or someone you know needs assistance,
+      you can submit a request here.
+      Requests should describe the essential need
+      without exposing private personal information.
+    </p>
+
+    <form class="help-form" data-demo-form>
+
+      <label>Type of assistance needed</label>
+      <select required>
+        <option value="">Choose a category</option>
+        <option>Food and basic necessities</option>
+        <option>Education and school supplies</option>
+        <option>Medical assistance</option>
+        <option>Shelter and housing</option>
+        <option>Clothing</option>
+        <option>Other essential needs</option>
+      </select>
+
+      <label>Describe the need</label>
+      <textarea required
+        placeholder="Explain what kind of help is needed..."></textarea>
+
+      <label>Country or general region (optional)</label>
+      <input type="text"
+        placeholder="Country or region only">
+
+      <button class="help-submit" type="submit">
+        Submit Help Request
+      </button>
+
+    </form>
+
+    <div class="privacy-note">
+      🔒 Privacy matters: Do not publish your real name,
+      exact address, phone number, identity documents
+      or private wallet information.
+    </div>
+
+    <div class="help-status" role="status"></div>
+
+  </div>
+
+  <!-- 2. GIVE HELP -->
+  <div class="help-panel" id="give-help">
+
+    <h3>Give Help</h3>
+
+    <p class="help-description">
+      Every contribution can make a difference.
+      Individuals from anywhere in the world can
+      participate and support people in need.
+    </p>
+
+    <form class="help-form" data-demo-form>
+
+      <label>Type of contribution</label>
+      <select required>
+        <option value="">Choose contribution type</option>
+        <option>Financial support</option>
+        <option>Food and basic necessities</option>
+        <option>Education and school supplies</option>
+        <option>Medical supplies</option>
+        <option>Clothing</option>
+        <option>Other assistance</option>
+      </select>
+
+      <label>Contribution description</label>
+      <textarea required
+        placeholder="Describe the support you wish to offer..."></textarea>
+
+      <label>Contribution amount (optional)</label>
+      <input type="text"
+        placeholder="Amount and currency, if applicable">
+
+      <button class="help-submit" type="submit">
+        Register Contribution
+      </button>
+
+    </form>
+
+    <div class="privacy-note">
+      💛 Contributions should be voluntary.
+      No one should be pressured to give.
+    </div>
+
+    <div class="help-status" role="status"></div>
+
+  </div>
+
+  <!-- 3. PEOPLE'S NEEDS -->
+  <div class="help-panel" id="needs-list">
+
+    <h3>People's Needs</h3>
+
+    <p class="help-description">
+      Explore requests for assistance and help
+      people according to their needs.
+      Requests will be displayed anonymously,
+      with their progress clearly identified.
+    </p>
+
+    <div class="needs-empty">
+      <h3>Community Needs</h3>
+      <p>
+        Verified help requests will appear here
+        after the request system is connected.
+      </p>
+      <p>
+        Each request will show its category,
+        required assistance and support status.
+      </p>
+    </div>
+
+    <div class="privacy-note">
+      Request status:
+      <br>
+      🟠 Unmet — Help is still needed.
+      <br>
+      🟡 Partially Fulfilled — Some assistance has been provided.
+      <br>
+      🟢 Fulfilled — The requested assistance has been completed.
+    </div>
+
+  </div>
+
 </div>
 
-<div class="humanity-grid">
+<script>
+(function () {
+  const section = document.getElementById("help-center");
+  if (!section) return;
 
-  <!-- 1. DONATE -->
-  <article class="humanity-card">
+  const tabs = section.querySelectorAll(".help-tab");
+  const panels = section.querySelectorAll(".help-panel");
 
-    <img
-      src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800"
-      alt="People making humanitarian donations">
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      tabs.forEach(function (item) {
+        item.classList.remove("active");
+      });
 
-    <div class="humanity-card-content">
-      <h3>💜 Donate – Give Hope</h3>
+      panels.forEach(function (panel) {
+        panel.classList.remove("active");
+      });
 
-      <p>
-        Your contribution can change someone's life.
-        Support Pi Humanity and help people facing
-        difficult circumstances.
-      </p>
+      tab.classList.add("active");
 
-      <a href="#donate" class="humanity-button">
-        Make a Donation →
-      </a>
-    </div>
-  </article>
+      const target = section.querySelector(
+        "#" + tab.getAttribute("data-panel")
+      );
 
-  <!-- 2. REQUEST HELP -->
-  <article class="humanity-card">
+      if (target) target.classList.add("active");
+    });
+  });
 
-    <img
-      src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800"
-      alt="Humanitarian support for people in need">
+  section.querySelectorAll("[data-demo-form]").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
 
-    <div class="humanity-card-content">
-      <h3>🆘 Request Help</h3>
+      const status = form.parentElement.querySelector(".help-status");
 
-      <p>
-        Are you or someone you know facing a difficult
-        situation? Register a request and let the
-        global community know what support is needed.
-      </p>
-
-      <a href="#request" class="humanity-button">
-        Request Support →
-      </a>
-    </div>
-  </article>
-
-  <!-- 3. EXPLORE NEEDS -->
-  <article class="humanity-card">
-
-    <img
-      src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800"
-      alt="Community members helping each other">
-
-    <div class="humanity-card-content">
-      <h3>🌍 Explore Needs</h3>
-
-      <p>
-        Discover requests from people around the world.
-        Choose a person or family to support and help
-        solve their real-life problems.
-      </p>
-
-      <a href="#needs" class="humanity-button">
-        Explore People's Needs →
-      </a>
-    </div>
-  </article>
-
-</div>
-
-<div class="humanity-footer">
-  <strong style="color:#f3cc75;">
-    🔒 Compassion, Privacy and Dignity
-  </strong>
-
-  <p>
-    Every request deserves respect.
-    Personal identities and private information
-    must remain protected.
-    No discrimination. No borders. Only humanity.
-  </p>
-</div>
+      status.style.display = "block";
+      status.textContent =
+        "This is a preview. Your information has not been sent or saved. " +
+        "The secure submission system must be connected before this form can be used.";
+    });
+  });
+})();
+</script>
 
 </section>
+<!-- END HUMANITARIAN HELP CENTER -->
 
-<!-- END PI HUMANITY HELP CENTER -->
 
     <section id="request" class="section-card form-section">
       <div class="section-heading">
