@@ -110,6 +110,17 @@
     .nav-providers { left: 66.1%; top: 0.4%; width: 12.0%; height: 15.2%; }
     .nav-donate { left: 78.2%; top: 0.4%; width: 11.0%; height: 15.2%; }
     .nav-help { left: 89.3%; top: 0.4%; width: 10.0%; height: 15.2%; }
+    /* Guide link placed in the clear upper-left sky area of the approved artwork. */
+    .ph-guide-link {
+      position:absolute; z-index:4; left:3%; top:18%; width:min(15%,230px);
+      min-height:44px; display:flex; align-items:center; justify-content:center;
+      padding:8px 12px; border:1px solid rgba(255,211,79,.92); border-radius:999px;
+      background:rgba(35,8,66,.82); color:#ffe08a; font-size:clamp(11px,1.05vw,15px);
+      font-weight:800; text-shadow:none; box-shadow:0 3px 14px rgba(0,0,0,.32);
+      -webkit-tap-highlight-color:transparent;
+    }
+    .ph-guide-link:hover { background:#ffd34f; color:#241039; border-color:#fff0a0; }
+    .ph-guide-link:focus-visible { outline:3px solid #fff; outline-offset:3px; }
     .cta-request { left: 32.0%; top: 66.0%; width: 17.3%; height: 10.5%; border-radius: 40px; }
     .cta-education { left: 50.0%; top: 66.0%; width: 20.3%; height: 10.5%; border-radius: 40px; }
 
@@ -1457,6 +1468,7 @@ html[dir="rtl"] .ph-pinet-hero:after{background:linear-gradient(270deg,rgba(17,5
 <a aria-label="Donate Pi" class="hotspot nav-donate" href="#donate"><span class="sr-only">Donate Pi</span></a>
 <a aria-label="Help" class="hotspot nav-help" href="#request-help"><span class="sr-only">Help</span></a>
 <a href="#transparency-trust">Transparency</a><a href="#discover-pi-network">Discover Pi Network</a><a href="#contact-us">Contact Us</a></nav>
+<a class="ph-guide-link" href="guide.html" aria-label="Guide" title="Guide">❔ Guide | راهنما</a>
 <a aria-label="Request Help" class="hotspot cta-request" href="#request-help"><span class="sr-only">Request Help</span></a>
 <a aria-label="Explore Education" class="hotspot cta-education" href="#education"><span class="sr-only">Explore Education</span></a>
 </div>
@@ -1480,6 +1492,7 @@ html[dir="rtl"] .ph-pinet-hero:after{background:linear-gradient(270deg,rgba(17,5
 <a href="#providers">★   Become a Provider</a>
 <a href="#donate">✚   Donate Pi</a>
 <a href="#request-help">?   Help</a>
+<a href="guide.html">❔ Guide | راهنما</a>
 <a href="#transparency-trust">Transparency</a><a href="#discover-pi-network">Discover Pi Network</a><a href="#contact-us">Contact Us</a><a href="#ph-market-board">π Global Prices</a><a href="#pi-ai-hub">Pi AI Hub</a><a href="#ph-global-gateway">Global AI &amp; Commerce</a><a href="#ph-crypto-converter">Crypto Converter</a></nav>
 <main class="mobile-hero" id="top">
 <div class="mobile-hero-inner">
